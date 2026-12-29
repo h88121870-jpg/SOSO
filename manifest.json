@@ -1,0 +1,17 @@
+{
+  "name": "소소달력",
+  "short_name": "소소달력",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#FDFBF7",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FDFBF7'/%3E%3Crect x='10' y='14' width='44' height='40' rx='8' fill='%23FFFFFF' stroke='%236B9080' stroke-width='3'/%3E%3Cpath d='M10 24h44' stroke='%236B9080' stroke-width='3'/%3E%3Ccircle cx='32' cy='39' r='6' fill='%236B9080'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
