@@ -1,0 +1,2056 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="소소달력" />
+  <meta name="theme-color" id="metaThemeColor" content="#FDFBF7" />
+  <title>소소달력 — 감성 생활 다이어리 & 초간단 가계부</title>
+
+  <!-- Inline SVG App Icon & Favicon (Cream Calendar + Sage Leaf) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FDFBF7'/%3E%3Crect x='10' y='14' width='44' height='40' rx='10' fill='%23FFFFFF' stroke='%23E2DACB' stroke-width='2.5'/%3E%3Cpath d='M10 24h44' stroke='%23EFEAE0' stroke-width='2'/%3E%3Crect x='20' y='9' width='4' height='10' rx='2' fill='%236B9080'/%3E%3Crect x='40' y='9' width='4' height='10' rx='2' fill='%236B9080'/%3E%3Cpath d='M32 45c-6 0-9-4.5-9-9.5 4.5-1 8.5-.5 13-3.5 1.5 2.5 2.5 5 2 8.5-.5 3-3 4.5-6 4.5z' fill='%236B9080' opacity='0.85'/%3E%3Cpath d='M25 45c2-3 4.5-5 8-6.5' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FDFBF7'/%3E%3Crect x='10' y='14' width='44' height='40' rx='10' fill='%23FFFFFF' stroke='%23E2DACB' stroke-width='2.5'/%3E%3Cpath d='M10 24h44' stroke='%23EFEAE0' stroke-width='2'/%3E%3Crect x='20' y='9' width='4' height='10' rx='2' fill='%236B9080'/%3E%3Crect x='40' y='9' width='4' height='10' rx='2' fill='%236B9080'/%3E%3Cpath d='M32 45c-6 0-9-4.5-9-9.5 4.5-1 8.5-.5 13-3.5 1.5 2.5 2.5 5 2 8.5-.5 3-3 4.5-6 4.5z' fill='%236B9080' opacity='0.85'/%3E%3Cpath d='M25 45c2-3 4.5-5 8-6.5' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Pretendard (default), Gowun Dodum, Gowun Batang, Nunito -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==================== 5 PASTEL THEMES ==================== */
+    :root,
+    body[data-theme="cream"] {
+      --bg-outer: #F3EFE6;
+      --bg-app: #FDFBF7;
+      --bg-header: rgba(253, 251, 247, 0.94);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F6F3EC;
+      --border-hair: #EFEAE0;
+      --border-soft: #E2DACB;
+      --text-main: #2F2E2B;
+      --text-sub: #7E7970;
+      --text-muted: #A6A096;
+      --accent: #6B9080;
+      --accent-hover: #587B6C;
+      --accent-soft: #EDF5F1;
+      --accent-text: #476C5C;
+      --expense: #E07A5F;
+      --expense-soft: #FDF1EE;
+      --sun: #E07A5F;
+      --sat: #6B92B5;
+      --star: #E07A5F;
+      --leaf: #6B9080;
+      --period-bg: #FCE8EE;
+      --period-border: #E8A5B8;
+      --period-text: #C46883;
+      --bar-fill: #6B9080;
+      --shadow-card: 0 4px 18px -6px rgba(47, 46, 43, 0.05), 0 1px 3px -1px rgba(47, 46, 43, 0.03);
+      --shadow-dock: 0 10px 28px -6px rgba(47, 46, 43, 0.12);
+    }
+
+    body[data-theme="pink"] {
+      --bg-outer: #F7E8ED;
+      --bg-app: #FFF7F9;
+      --bg-header: rgba(255, 247, 249, 0.94);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FDEEF2;
+      --border-hair: #F5E0E6;
+      --border-soft: #EBCED6;
+      --text-main: #3A2B30;
+      --text-sub: #8A7178;
+      --text-muted: #B0979F;
+      --accent: #D97896;
+      --accent-hover: #C46482;
+      --accent-soft: #FDECF1;
+      --accent-text: #B0506D;
+      --expense: #C95B77;
+      --expense-soft: #FCECEF;
+      --sun: #D9647A;
+      --sat: #7396C4;
+      --star: #D97896;
+      --leaf: #79A890;
+      /* Soft lavender period highlight so it stands out clearly on pink */
+      --period-bg: #EFE7F8;
+      --period-border: #C8B6E2;
+      --period-text: #7D5BA6;
+      --bar-fill: #D97896;
+      --shadow-card: 0 4px 18px -6px rgba(164, 92, 112, 0.07), 0 1px 3px -1px rgba(164, 92, 112, 0.03);
+      --shadow-dock: 0 10px 28px -6px rgba(164, 92, 112, 0.14);
+    }
+
+    body[data-theme="yellow"] {
+      --bg-outer: #F6F0D8;
+      --bg-app: #FFFDF4;
+      --bg-header: rgba(255, 253, 244, 0.94);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FAF4DC;
+      --border-hair: #F2EACB;
+      --border-soft: #E5DAB0;
+      --text-main: #463C24;
+      --text-sub: #857858;
+      --text-muted: #ADA07E;
+      --accent: #C99A3B;
+      --accent-hover: #B2862C;
+      --accent-soft: #FFF4CE;
+      --accent-text: #7A5810;
+      --expense: #CC6B50;
+      --expense-soft: #FDF0EC;
+      --sun: #CC6B50;
+      --sat: #6A8FB5;
+      --star: #C99A3B;
+      --leaf: #6E9E7A;
+      --period-bg: #FCE8EE;
+      --period-border: #E8A5B8;
+      --period-text: #C46883;
+      --bar-fill: #C99A3B;
+      --shadow-card: 0 4px 18px -6px rgba(128, 102, 40, 0.07), 0 1px 3px -1px rgba(128, 102, 40, 0.03);
+      --shadow-dock: 0 10px 28px -6px rgba(128, 102, 40, 0.14);
+    }
+
+    body[data-theme="lavender"] {
+      --bg-outer: #EEEAF7;
+      --bg-app: #F9F7FD;
+      --bg-header: rgba(249, 247, 253, 0.94);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F0ECF9;
+      --border-hair: #E8E2F5;
+      --border-soft: #D9D0EC;
+      --text-main: #2E2B38;
+      --text-sub: #79738A;
+      --text-muted: #A19BB0;
+      --accent: #8B72BE;
+      --accent-hover: #755CA8;
+      --accent-soft: #EFEBF9;
+      --accent-text: #624F9B;
+      --expense: #CE6D82;
+      --expense-soft: #FCEFF2;
+      --sun: #CE6D82;
+      --sat: #6D93D4;
+      --star: #8B72BE;
+      --leaf: #67B090;
+      --period-bg: #FCE8EE;
+      --period-border: #E8A5B8;
+      --period-text: #C46883;
+      --bar-fill: #8B72BE;
+      --shadow-card: 0 4px 18px -6px rgba(88, 76, 152, 0.06), 0 1px 3px -1px rgba(88, 76, 152, 0.03);
+      --shadow-dock: 0 10px 28px -6px rgba(88, 76, 152, 0.14);
+    }
+
+    body[data-theme="white"] {
+      --bg-outer: #ECF0F5;
+      --bg-app: #F8FAFC;
+      --bg-header: rgba(248, 250, 252, 0.94);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border-hair: #E6ECF2;
+      --border-soft: #CBD5E1;
+      --text-main: #1E293B;
+      --text-sub: #64748B;
+      --text-muted: #94A3B8;
+      --accent: #4A80F0;
+      --accent-hover: #356CE0;
+      --accent-soft: #EEF4FF;
+      --accent-text: #2A5BC7;
+      --expense: #E05A5A;
+      --expense-soft: #FEF2F2;
+      --sun: #E05A5A;
+      --sat: #4A80F0;
+      --star: #4A80F0;
+      --leaf: #60A5FA;
+      --period-bg: #FCE8EE;
+      --period-border: #E8A5B8;
+      --period-text: #C46883;
+      --bar-fill: #4A80F0;
+      --shadow-card: 0 4px 18px -6px rgba(30, 41, 59, 0.06), 0 1px 3px -1px rgba(30, 41, 59, 0.03);
+      --shadow-dock: 0 10px 28px -6px rgba(30, 41, 59, 0.12);
+    }
+
+    /* ==================== 3 FONTS ==================== */
+    body,
+    body[data-font="pretendard"] {
+      --font-main: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body[data-font="dodum"] {
+      --font-main: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body[data-font="batang"] {
+      --font-main: 'Gowun Batang', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, button, input, select, textarea {
+      font-family: var(--font-main);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+      transition: background-color 0.22s ease, color 0.2s ease;
+    }
+
+    .font-num {
+      font-family: 'Nunito', var(--font-main);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.015em;
+    }
+
+    /* ==================== SURFACES & BUTTONS ==================== */
+    .app-shell {
+      background-color: var(--bg-app);
+      border: 1px solid var(--border-hair);
+      transition: background-color 0.22s ease;
+    }
+
+    .soft-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      box-shadow: var(--shadow-card);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      background-color: transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .icon-btn:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .btn-soft:active {
+      transform: scale(0.96);
+    }
+
+    /* Period highlights */
+    .period-recorded {
+      background-color: var(--period-bg) !important;
+    }
+    .period-predicted {
+      border: 1.5px dashed var(--period-border) !important;
+      background-color: rgba(252, 232, 238, 0.28) !important;
+    }
+
+    /* Safe-area bottom padding for fixed dock */
+    .dock-wrap {
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Modals: strictly display:none when hidden so they NEVER block clicks */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: rgba(15, 23, 42, 0.30);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .modal-overlay {
+        align-items: center;
+      }
+    }
+    .modal-overlay.hidden {
+      display: none !important;
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-sheet {
+      animation: sheetUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 9999px; }
+  </style>
+</head>
+<body data-theme="cream" data-font="pretendard" class="min-h-screen flex justify-center items-start sm:py-5">
+
+  <!-- Mobile-First App Shell (max-width: 480px) -->
+  <div id="app" class="app-shell w-full max-w-[480px] min-h-screen sm:min-h-[820px] sm:rounded-[32px] sm:shadow-2xl flex flex-col relative overflow-hidden">
+
+    <!-- ==================== 1. TOP BAR & SUMMARY ==================== -->
+    <header class="sticky top-0 z-20 backdrop-blur-md px-4 pt-4 pb-3" style="background-color: var(--bg-header); padding-top: calc(14px + env(safe-area-inset-top, 0px));">
+      <div class="flex items-center justify-between gap-2">
+        <!-- App Brand Title -->
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <h1 class="text-[17px] font-extrabold tracking-tight" style="color: var(--text-main);">소소달력</h1>
+        </div>
+
+        <!-- Quick Action Icons -->
+        <div class="flex items-center gap-0.5">
+          <!-- Font Switcher ('가') -->
+          <button type="button" id="btnCycleFont" title="글씨체 전환" class="icon-btn font-bold text-[13px]">가</button>
+
+          <!-- Theme Switcher (Palette SVG) -->
+          <button type="button" id="btnCycleTheme" title="테마 전환" class="icon-btn relative">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+            </svg>
+            <span class="absolute bottom-1 right-1 w-2 h-2 rounded-full border border-white" style="background-color: var(--accent);"></span>
+          </button>
+
+          <!-- Privacy Eye Toggle -->
+          <button type="button" id="btnTogglePrivacy" title="생리 주기 숨기기/보이기" class="icon-btn"></button>
+
+          <!-- Post-it Notes -->
+          <button type="button" id="btnOpenPostit" title="포스트잇 메모" class="icon-btn relative">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/>
+              <path d="M15 3v6h6"/>
+            </svg>
+            <span id="postitBadge" class="hidden font-num absolute top-1 right-1 min-w-[14px] h-[14px] px-1 rounded-full text-[9px] font-bold text-white flex items-center justify-center" style="background-color: var(--accent);">0</span>
+          </button>
+
+          <!-- Search -->
+          <button type="button" id="btnOpenSearch" title="통합 검색" class="icon-btn">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </button>
+
+          <!-- Settings -->
+          <button type="button" id="btnOpenSettings" title="설정" class="icon-btn">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Card Summary Bar -->
+      <div class="mt-3 grid grid-cols-2 gap-2.5">
+        <!-- Left: Today's Spending -->
+        <button type="button" id="btnTodaySummary" class="soft-card rounded-[20px] px-4 py-3 text-left active:scale-[0.98] transition flex flex-col justify-between cursor-pointer">
+          <span class="text-[11px] font-medium" style="color: var(--text-sub);">오늘 사용</span>
+          <span id="todayTotalSpend" class="font-num text-[17px] font-extrabold mt-0.5" style="color: var(--expense);">0원</span>
+        </button>
+
+        <!-- Right: Monthly Cumulative -->
+        <button type="button" id="btnMonthlySummary" class="soft-card rounded-[20px] px-4 py-3 text-left active:scale-[0.98] transition flex flex-col justify-between cursor-pointer">
+          <div class="w-full flex items-center justify-between gap-1">
+            <div class="flex items-center gap-1 min-w-0">
+              <span class="text-[11px] font-medium truncate" style="color: var(--text-sub);">이번 달 누적</span>
+              <span id="monthlyPeriodBadge" class="hidden text-[9px] px-1.5 py-0.5 rounded-full font-num shrink-0" style="background-color: var(--bg-subtle); color: var(--text-sub);"></span>
+            </div>
+            <svg id="breakdownChevron" class="w-3.5 h-3.5 transition-transform duration-200 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+          <span id="monthlyTotalSpend" class="font-num text-[17px] font-extrabold mt-0.5" style="color: var(--text-main);">0원</span>
+        </button>
+      </div>
+
+      <!-- Expandable Category Breakdown Panel -->
+      <div id="categoryBreakdownPanel" class="hidden mt-2.5 soft-card rounded-[20px] px-4 py-3.5">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-bold" style="color: var(--text-main);">카테고리별 누적</span>
+          <span class="text-[10px]" style="color: var(--text-muted);">지출 높은 순</span>
+        </div>
+        <div id="categoryBreakdownList" class="space-y-2.5"></div>
+      </div>
+    </header>
+
+    <!-- ==================== 2. UPPER PANE: FULL MONTH CALENDAR ==================== -->
+    <section class="px-4 pt-1 pb-4">
+      <div class="soft-card rounded-[24px] p-3.5">
+        <!-- Month Navigation Row -->
+        <div class="flex items-center justify-between mb-2.5 px-0.5">
+          <div class="flex items-center gap-1">
+            <button type="button" id="btnPrevMonth" aria-label="이전 달" class="icon-btn w-7 h-7">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <h2 id="calendarMonthTitle" class="font-num text-[15px] font-extrabold tracking-tight px-1" style="color: var(--text-main);">2026년 12월</h2>
+            <button type="button" id="btnNextMonth" aria-label="다음 달" class="icon-btn w-7 h-7">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <button type="button" id="btnJumpToday" class="btn-soft px-2.5 py-1 rounded-full text-[11px] font-bold">오늘</button>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 text-center text-[11px] font-medium mb-1.5">
+          <div style="color: var(--sun);">일</div>
+          <div style="color: var(--text-muted);">월</div>
+          <div style="color: var(--text-muted);">화</div>
+          <div style="color: var(--text-muted);">수</div>
+          <div style="color: var(--text-muted);">목</div>
+          <div style="color: var(--text-muted);">금</div>
+          <div style="color: var(--sat);">토</div>
+        </div>
+
+        <!-- 7-Column Calendar Grid -->
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+
+        <!-- Minimal Legend -->
+        <div class="mt-3 pt-2.5 flex items-center justify-between text-[10px] px-1" style="border-top: 1px solid var(--border-hair); color: var(--text-muted);">
+          <div class="flex items-center gap-2.5">
+            <span class="flex items-center gap-1">
+              <svg class="w-2.5 h-2.5" style="color: var(--star);" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              중요
+            </span>
+            <span class="flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full inline-block" style="background-color: var(--accent);"></span>
+              할일
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-2.5 h-2.5" style="color: var(--leaf);" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              무지출
+            </span>
+          </div>
+          <div id="periodLegend" class="flex items-center gap-2">
+            <span class="flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--period-bg); border: 1px solid var(--period-border);"></span>생리
+            </span>
+            <span class="flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full inline-block" style="border: 1.5px dashed var(--period-border);"></span>예정
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LOWER PANE: SELECTED DATE DETAILS ==================== -->
+    <section class="flex-1 px-4 pb-32 flex flex-col gap-3.5">
+      <!-- Date Header & 1-Tap Period Pill -->
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 id="selectedDateLabel" class="text-[16px] font-bold" style="color: var(--text-main);">12월 29일 (화)</h2>
+          <p id="selectedDateSub" class="text-xs mt-0.5" style="color: var(--text-sub);">오늘 · 지출 0원</p>
+        </div>
+
+        <button id="btnTogglePeriod" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 active:scale-95 transition cursor-pointer" style="background-color: var(--period-bg); border: 1px solid var(--period-border); color: var(--period-text);">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <span id="periodActionLabel">생리 시작</span>
+        </button>
+      </div>
+
+      <!-- Section A: 할 일 · 일정 -->
+      <div class="soft-card rounded-[24px] p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-[14px] font-bold" style="color: var(--text-main);">할 일 · 일정</span>
+            <span id="dayTaskCount" class="font-num text-[11px] font-bold px-2 py-0.5 rounded-full" style="background-color: var(--bg-subtle); color: var(--text-sub);">0</span>
+          </div>
+          <button type="button" id="btnAddTaskInline" class="btn-soft px-2.5 py-1 rounded-full text-[11px] font-bold">+ 추가</button>
+        </div>
+        <div id="dayTaskList" class="space-y-2"></div>
+      </div>
+
+      <!-- Section B: 가계부 -->
+      <div class="soft-card rounded-[24px] p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-[14px] font-bold" style="color: var(--text-main);">가계부</span>
+            <span id="dayExpenseTotal" class="font-num text-xs font-extrabold" style="color: var(--expense);">0원</span>
+          </div>
+          <button type="button" id="btnAddExpenseInline" class="btn-primary px-3 py-1 rounded-full text-[11px] font-bold">+ 지출</button>
+        </div>
+        <div id="dayExpenseList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FIXED BOTTOM 3-BUTTON ACTION BAR ==================== -->
+    <div class="dock-wrap fixed left-1/2 -translate-x-1/2 w-full max-w-[448px] px-4 pointer-events-none z-20">
+      <div class="grid grid-cols-3 gap-2 p-2 rounded-full backdrop-blur-md pointer-events-auto" style="background-color: var(--bg-header); border: 1px solid var(--border-hair); box-shadow: var(--shadow-dock);">
+        <button type="button" id="btnDockExpense" class="btn-primary py-2.5 px-2 rounded-full text-xs font-bold flex items-center justify-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>지출</span>
+        </button>
+        <button type="button" id="btnDockTask" class="py-2.5 px-2 rounded-full text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition cursor-pointer" style="background-color: var(--bg-card); border: 1px solid var(--border-hair); color: var(--text-main);">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>할 일</span>
+        </button>
+        <button type="button" id="btnDockTomorrow" class="btn-soft py-2.5 px-2 rounded-full text-xs font-bold flex items-center justify-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>내일 할 일</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== FLOATING TOAST ==================== -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-white text-xs shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap" style="background-color: rgba(30, 41, 59, 0.92);">
+      알림 메시지
+    </div>
+
+    <!-- ==================== MODAL 1: EXPENSE INPUT (ADD & EDIT) ==================== -->
+    <div id="expenseModal" class="modal-overlay hidden">
+      <div class="animate-sheet w-full max-w-[480px] rounded-t-[30px] sm:rounded-[30px] p-5 max-h-[92vh] overflow-y-auto shadow-2xl" style="background-color: var(--bg-app); border: 1px solid var(--border-hair);">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 id="expenseModalTitle" class="text-base font-bold" style="color: var(--text-main);">지출 기록하기</h3>
+            <p id="expenseModalDateLabel" class="text-xs mt-0.5" style="color: var(--text-sub);"></p>
+          </div>
+          <button type="button" data-close-modal="expenseModal" class="icon-btn" style="background-color: var(--bg-subtle);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- 1. Category Buttons -->
+        <div class="mb-4">
+          <label class="block text-xs font-medium mb-2" style="color: var(--text-sub);">카테고리</label>
+          <div id="expenseCategoryGrid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- 2. Hybrid Tap-to-Build Amount -->
+        <div class="mb-4 soft-card rounded-[22px] p-4">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-medium" style="color: var(--text-sub);">금액</label>
+            <span class="text-[10px]" style="color: var(--text-muted);">숫자를 누르면 직접 입력해요</span>
+          </div>
+
+          <div class="mb-3">
+            <div id="amountDisplayBox" class="w-full py-2.5 px-4 rounded-2xl cursor-pointer transition flex items-center justify-end" style="background-color: var(--bg-subtle);">
+              <span id="expenseAmountDisplay" class="font-num text-[26px] font-extrabold tracking-tight" style="color: var(--text-main);">0원</span>
+            </div>
+            <input id="expenseAmountDirectInput" type="number" inputmode="numeric" placeholder="금액 직접 입력" class="hidden font-num w-full py-2.5 px-4 rounded-2xl bg-white text-right text-[24px] font-extrabold focus:outline-none" style="border: 2px solid var(--accent); color: var(--text-main);" />
+          </div>
+
+          <div id="amountUnitButtons" class="grid grid-cols-5 gap-1.5 mb-2.5">
+            <button type="button" data-add-amt="10000" class="font-num py-2.5 rounded-xl text-xs font-bold active:scale-95 transition cursor-pointer" style="background-color: var(--bg-subtle); color: var(--text-main);">+1만</button>
+            <button type="button" data-add-amt="5000" class="font-num py-2.5 rounded-xl text-xs font-bold active:scale-95 transition cursor-pointer" style="background-color: var(--bg-subtle); color: var(--text-main);">+5천</button>
+            <button type="button" data-add-amt="1000" class="font-num py-2.5 rounded-xl text-xs font-bold active:scale-95 transition cursor-pointer" style="background-color: var(--bg-subtle); color: var(--text-main);">+1천</button>
+            <button type="button" data-add-amt="500" class="font-num py-2.5 rounded-xl text-xs font-bold active:scale-95 transition cursor-pointer" style="background-color: var(--bg-subtle); color: var(--text-main);">+5백</button>
+            <button type="button" data-add-amt="100" class="font-num py-2.5 rounded-xl text-xs font-bold active:scale-95 transition cursor-pointer" style="background-color: var(--bg-subtle); color: var(--text-main);">+100</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnUndoAmount" class="btn-soft py-2 rounded-xl text-xs font-bold">되돌리기</button>
+            <button type="button" id="btnResetAmount" class="py-2 rounded-xl text-xs font-bold active:scale-95 transition cursor-pointer" style="background-color: var(--bg-subtle); color: var(--text-sub);">0원</button>
+          </div>
+        </div>
+
+        <!-- 3. Payment Method -->
+        <div id="expensePaymentWrap" class="hidden mb-4">
+          <label class="block text-xs font-medium mb-2" style="color: var(--text-sub);">결제 수단</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-pay-method="카드" id="payBtnCard" class="py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer">카드</button>
+            <button type="button" data-pay-method="현금·이체" id="payBtnCash" class="py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer">현금·이체</button>
+          </div>
+        </div>
+
+        <!-- 4. Quick Hashtag Chips & Memo -->
+        <div class="mb-5">
+          <label class="block text-xs font-medium mb-2" style="color: var(--text-sub);">메모 · 태그 <span style="color: var(--text-muted);">(선택)</span></label>
+          <div id="expenseQuickTags" class="flex flex-wrap gap-1.5 mb-2.5">
+            <button type="button" data-quick-tag="점심" class="btn-soft px-3 py-1 rounded-full text-[11px] font-bold">#점심</button>
+            <button type="button" data-quick-tag="커피" class="btn-soft px-3 py-1 rounded-full text-[11px] font-bold">#커피</button>
+            <button type="button" data-quick-tag="장보기" class="btn-soft px-3 py-1 rounded-full text-[11px] font-bold">#장보기</button>
+            <button type="button" data-quick-tag="간식" class="btn-soft px-3 py-1 rounded-full text-[11px] font-bold">#간식</button>
+            <button type="button" data-quick-tag="교통" class="btn-soft px-3 py-1 rounded-full text-[11px] font-bold">#교통</button>
+            <button type="button" data-quick-tag="약국" class="btn-soft px-3 py-1 rounded-full text-[11px] font-bold">#약국</button>
+          </div>
+          <input id="expenseMemoInput" type="text" placeholder="예: 점심 김치찌개, 아이스 라떼" class="w-full px-4 py-3 rounded-2xl bg-white text-sm focus:outline-none" style="border: 1px solid var(--border-soft); color: var(--text-main);" />
+        </div>
+
+        <button type="button" id="btnSaveExpense" class="btn-primary w-full py-3.5 rounded-2xl text-sm font-bold shadow-sm">저장하기</button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 2: TO-DO MODAL ==================== -->
+    <div id="taskModal" class="modal-overlay hidden">
+      <div class="animate-sheet w-full max-w-[480px] rounded-t-[30px] sm:rounded-[30px] p-5 shadow-2xl" style="background-color: var(--bg-app); border: 1px solid var(--border-hair);">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="taskModalTitle" class="text-base font-bold" style="color: var(--text-main);">할 일 추가</h3>
+          <button type="button" data-close-modal="taskModal" class="icon-btn" style="background-color: var(--bg-subtle);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium mb-1.5" style="color: var(--text-sub);">내용</label>
+            <input id="taskTitleInput" type="text" placeholder="예: 치과 예약, 공과금 납부, 장보기" class="w-full px-4 py-3 rounded-2xl bg-white text-sm focus:outline-none" style="border: 1px solid var(--border-soft); color: var(--text-main);" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium mb-1.5" style="color: var(--text-sub);">날짜</label>
+            <input id="taskDateInput" type="date" class="font-num w-full px-4 py-2.5 rounded-2xl bg-white text-sm focus:outline-none" style="border: 1px solid var(--border-soft); color: var(--text-main);" />
+          </div>
+
+          <!-- Important Toggle & Optional Time -->
+          <div class="soft-card rounded-[22px] p-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4" style="color: var(--star);" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <div>
+                  <p class="text-sm font-bold" style="color: var(--text-main);">중요 표시</p>
+                  <p class="text-[11px]" style="color: var(--text-sub);">달력에 별표로 표시하고 시간을 챙겨요</p>
+                </div>
+              </div>
+              <button type="button" id="btnToggleTaskImportant" class="px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">꺼짐</button>
+            </div>
+
+            <div id="taskTimeWrap" class="hidden mt-3.5 pt-3" style="border-top: 1px solid var(--border-hair);">
+              <label class="block text-xs font-medium mb-1.5" style="color: var(--text-sub);">알림 시간 (선택)</label>
+              <input id="taskReminderTime" type="time" class="font-num w-full px-3.5 py-2 rounded-xl text-sm font-bold" style="background-color: var(--bg-subtle); color: var(--text-main);" />
+            </div>
+          </div>
+
+          <button type="button" id="btnSaveTask" class="btn-primary w-full py-3.5 rounded-2xl text-sm font-bold shadow-sm">저장하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 3: POST-IT MODAL ==================== -->
+    <div id="postitModal" class="modal-overlay hidden">
+      <div class="animate-sheet bg-[#FFFDF4] w-full max-w-[480px] rounded-t-[30px] sm:rounded-[30px] border border-[#F2E9CC] p-5 max-h-[85vh] flex flex-col shadow-2xl">
+        <div class="flex items-center justify-between mb-3.5">
+          <div>
+            <h3 class="text-base font-bold text-[#3D3726]">포스트잇 메모</h3>
+            <p class="text-[11px] text-[#8E8466]">날짜 없는 장보기·임시 메모를 적어두고 오늘로 옮겨보세요</p>
+          </div>
+          <button type="button" data-close-modal="postitModal" class="icon-btn bg-[#F6EFE0] text-[#5C5338]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="flex gap-2 mb-3.5">
+          <input id="postitInput" type="text" placeholder="예: 휴지 사기, 영양제 주문" class="flex-1 px-4 py-2.5 rounded-2xl bg-white border border-[#EFE5C5] text-sm text-[#3D3726] focus:outline-none" />
+          <button type="button" id="btnAddPostit" class="btn-primary px-4 py-2.5 rounded-2xl text-xs font-bold">추가</button>
+        </div>
+
+        <div id="postitList" class="flex-1 overflow-y-auto space-y-2 min-h-[160px] pr-0.5"></div>
+
+        <div class="mt-3 pt-2.5 border-t border-[#F2E9CC] flex justify-end">
+          <button type="button" id="btnClearPostits" class="text-xs text-[#8E8466] hover:text-[#3D3726] underline underline-offset-4 cursor-pointer">완료된 메모 비우기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 4: UNIFIED SEARCH ==================== -->
+    <div id="searchModal" class="modal-overlay hidden">
+      <div class="animate-sheet w-full max-w-[480px] rounded-t-[30px] sm:rounded-[30px] p-5 h-[78vh] flex flex-col shadow-2xl" style="background-color: var(--bg-app); border: 1px solid var(--border-hair);">
+        <div class="flex items-center justify-between mb-3.5">
+          <div>
+            <h3 class="text-base font-bold" style="color: var(--text-main);">통합 검색</h3>
+            <p class="text-[11px]" style="color: var(--text-sub);">가계부와 할 일을 찾아 해당 날짜로 바로 이동해요</p>
+          </div>
+          <button type="button" data-close-modal="searchModal" class="icon-btn" style="background-color: var(--bg-subtle);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <input id="searchInput" type="text" placeholder="예: 치과, 커피, 마트, 통신비..." class="w-full px-4 py-3 rounded-2xl bg-white text-sm focus:outline-none mb-3" style="border: 1px solid var(--border-soft); color: var(--text-main);" />
+        <div id="searchResults" class="flex-1 overflow-y-auto space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 5: SETTINGS ==================== -->
+    <div id="settingsModal" class="modal-overlay hidden">
+      <div class="animate-sheet w-full max-w-[480px] rounded-t-[30px] sm:rounded-[30px] p-5 max-h-[88vh] overflow-y-auto shadow-2xl" style="background-color: var(--bg-app); border: 1px solid var(--border-hair);">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold" style="color: var(--text-main);">설정</h3>
+          <button type="button" data-close-modal="settingsModal" class="icon-btn" style="background-color: var(--bg-subtle);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <!-- 5 Themes -->
+          <div class="soft-card rounded-[22px] p-4">
+            <p class="text-xs font-bold mb-2.5" style="color: var(--text-main);">테마 색감 (5가지)</p>
+            <div id="themeOptionList" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" data-set-theme="cream" class="py-2.5 px-2.5 rounded-2xl text-xs font-bold border-2 transition flex items-center gap-2 cursor-pointer" style="background-color: #FDFBF7; color: #476C5C;">
+                <span class="w-4 h-4 rounded-full bg-[#6B9080] shrink-0 inline-block"></span>
+                <span>크림 세이지</span>
+              </button>
+              <button type="button" data-set-theme="pink" class="py-2.5 px-2.5 rounded-2xl text-xs font-bold border-2 transition flex items-center gap-2 cursor-pointer" style="background-color: #FFF7F9; color: #B0506D;">
+                <span class="w-4 h-4 rounded-full bg-[#D97896] shrink-0 inline-block"></span>
+                <span>파스텔 핑크</span>
+              </button>
+              <button type="button" data-set-theme="yellow" class="py-2.5 px-2.5 rounded-2xl text-xs font-bold border-2 transition flex items-center gap-2 cursor-pointer" style="background-color: #FFFDF4; color: #7A5810;">
+                <span class="w-4 h-4 rounded-full bg-[#C99A3B] shrink-0 inline-block"></span>
+                <span>연노랑</span>
+              </button>
+              <button type="button" data-set-theme="lavender" class="py-2.5 px-2.5 rounded-2xl text-xs font-bold border-2 transition flex items-center gap-2 cursor-pointer" style="background-color: #F9F7FD; color: #624F9B;">
+                <span class="w-4 h-4 rounded-full bg-[#8B72BE] shrink-0 inline-block"></span>
+                <span>소프트 라벤더</span>
+              </button>
+              <button type="button" data-set-theme="white" class="py-2.5 px-2.5 rounded-2xl text-xs font-bold border-2 transition flex items-center gap-2 cursor-pointer" style="background-color: #F8FAFC; color: #2A5BC7;">
+                <span class="w-4 h-4 rounded-full bg-[#4A80F0] shrink-0 inline-block"></span>
+                <span>클린 화이트</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Fonts with Preview -->
+          <div class="soft-card rounded-[22px] p-4">
+            <p class="text-xs font-bold mb-2.5" style="color: var(--text-main);">글씨체 (3가지)</p>
+            <div id="fontOptionList" class="space-y-2">
+              <button type="button" data-set-font="pretendard" class="w-full text-left px-3.5 py-2.5 rounded-2xl border-2 transition cursor-pointer" style="background-color: var(--bg-subtle); font-family: 'Pretendard Variable', 'Pretendard', sans-serif;">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold" style="color: var(--text-main);">프리텐다드</span>
+                  <span class="text-[10px]" style="color: var(--text-sub);">깔끔하고 단정한 기본</span>
+                </div>
+                <p class="text-[12px] mt-1" style="color: var(--text-sub);">오늘도 소소한 하루를 기록해요 · 12,500원</p>
+              </button>
+
+              <button type="button" data-set-font="dodum" class="w-full text-left px-3.5 py-2.5 rounded-2xl border-2 transition cursor-pointer" style="background-color: var(--bg-subtle); font-family: 'Gowun Dodum', sans-serif;">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold" style="color: var(--text-main);">고운돋움</span>
+                  <span class="text-[10px]" style="color: var(--text-sub);">부드럽고 동글동글</span>
+                </div>
+                <p class="text-[12px] mt-1" style="color: var(--text-sub);">오늘도 소소한 하루를 기록해요 · 12,500원</p>
+              </button>
+
+              <button type="button" data-set-font="batang" class="w-full text-left px-3.5 py-2.5 rounded-2xl border-2 transition cursor-pointer" style="background-color: var(--bg-subtle); font-family: 'Gowun Batang', serif;">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold" style="color: var(--text-main);">고운바탕</span>
+                  <span class="text-[10px]" style="color: var(--text-sub);">따뜻한 종이책 명조</span>
+                </div>
+                <p class="text-[12px] mt-1" style="color: var(--text-sub);">오늘도 소소한 하루를 기록해요 · 12,500원</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Billing Cycle Start Day -->
+          <div class="soft-card rounded-[22px] p-4">
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-main);">한 달 시작일 (1~28일)</label>
+            <p class="text-[11px] mb-2.5" style="color: var(--text-sub);">월급날이나 카드 기준일에 맞춰 누적 지출을 계산해요</p>
+            <div class="flex items-center gap-2">
+              <span class="text-xs" style="color: var(--text-sub);">매월</span>
+              <input id="settingStartDay" type="number" min="1" max="28" class="font-num w-20 px-3 py-2 rounded-xl text-sm font-bold text-center" style="background-color: var(--bg-subtle); color: var(--text-main);" />
+              <span class="text-xs" style="color: var(--text-sub);">일부터</span>
+            </div>
+          </div>
+
+          <!-- Payment Method Toggle -->
+          <div class="soft-card rounded-[22px] p-4 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold" style="color: var(--text-main);">결제 수단 기록</p>
+              <p class="text-[11px] mt-0.5" style="color: var(--text-sub);">지출 입력 시 카드 / 현금·이체 구분</p>
+            </div>
+            <button type="button" id="btnTogglePaymentSetting" class="px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">꺼짐</button>
+          </div>
+
+          <!-- Period Settings -->
+          <div class="soft-card rounded-[22px] p-4">
+            <p class="text-xs font-bold mb-2.5" style="color: var(--text-main);">생리 주기 기본값</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] mb-1" style="color: var(--text-sub);">평균 주기 (일)</label>
+                <input id="settingPeriodCycle" type="number" min="15" max="60" class="font-num w-full px-3 py-2 rounded-xl text-sm font-bold" style="background-color: var(--bg-subtle); color: var(--text-main);" />
+              </div>
+              <div>
+                <label class="block text-[11px] mb-1" style="color: var(--text-sub);">평균 기간 (일)</label>
+                <input id="settingPeriodDuration" type="number" min="1" max="15" class="font-num w-full px-3 py-2 rounded-xl text-sm font-bold" style="background-color: var(--bg-subtle); color: var(--text-main);" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Names -->
+          <div class="soft-card rounded-[22px] p-4">
+            <p class="text-xs font-bold mb-2.5" style="color: var(--text-main);">카테고리 이름 (6개)</p>
+            <div id="settingCategoryInputs" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- Fixed Monthly Expenses -->
+          <div class="soft-card rounded-[22px] p-4">
+            <div class="flex items-center justify-between mb-2.5">
+              <p class="text-xs font-bold" style="color: var(--text-main);">매달 고정지출</p>
+              <button type="button" id="btnApplyFixedThisMonth" class="btn-soft px-2.5 py-1 rounded-full text-[11px] font-bold">이번 달에 적용</button>
+            </div>
+            <div id="fixedExpenseList" class="space-y-1.5 mb-3"></div>
+            <div class="grid grid-cols-12 gap-1.5 mb-1.5">
+              <input id="fixedDayInput" type="number" min="1" max="31" placeholder="일" class="font-num col-span-3 px-2 py-2 rounded-xl text-xs text-center" style="background-color: var(--bg-subtle);" />
+              <select id="fixedCatInput" class="col-span-4 px-2 py-2 rounded-xl text-xs" style="background-color: var(--bg-subtle);"></select>
+              <input id="fixedAmountInput" type="number" placeholder="금액" class="font-num col-span-5 px-2.5 py-2 rounded-xl text-xs" style="background-color: var(--bg-subtle);" />
+            </div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <input id="fixedTitleInput" type="text" placeholder="항목 (예: 통신비, 월세)" class="col-span-9 px-3 py-2 rounded-xl text-xs" style="background-color: var(--bg-subtle);" />
+              <button type="button" id="btnAddFixedExpense" class="btn-primary col-span-3 py-2 rounded-xl text-xs font-bold">추가</button>
+            </div>
+          </div>
+
+          <!-- Data Backup & Restore -->
+          <div class="soft-card rounded-[22px] p-4">
+            <p class="text-xs font-bold mb-1" style="color: var(--text-main);">데이터 백업 · 복원</p>
+            <p class="text-[11px] mb-3" style="color: var(--text-sub);">기록을 파일로 안전하게 보관하거나 다른 기기로 옮길 수 있어요</p>
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <button type="button" id="btnExportBackup" class="btn-soft py-2.5 px-3 rounded-xl text-xs font-bold">백업 파일 저장 (.json)</button>
+              <button type="button" id="btnImportBackup" class="py-2.5 px-3 rounded-xl text-xs font-bold cursor-pointer" style="background-color: var(--bg-subtle); color: var(--text-main);">백업 파일 불러오기</button>
+              <input id="backupFileInput" type="file" accept="application/json,.json" class="hidden" />
+            </div>
+            <button type="button" id="btnOpenResetConfirm" class="w-full py-2.5 rounded-xl text-xs font-bold transition cursor-pointer" style="background-color: var(--expense-soft); color: var(--expense);">전체 데이터 초기화</button>
+          </div>
+
+          <!-- Save Settings -->
+          <button type="button" id="btnSaveSettings" class="btn-primary w-full py-3.5 rounded-2xl text-sm font-bold shadow-sm">설정 저장하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 6: CONFIRM RESET DIALOG ==================== -->
+    <div id="confirmResetModal" class="modal-overlay hidden" style="z-index: 50;">
+      <div class="animate-sheet w-[90%] max-w-[360px] rounded-[26px] p-5 shadow-2xl mb-6 sm:mb-0" style="background-color: var(--bg-card); border: 1px solid var(--border-hair);">
+        <h3 class="text-base font-bold mb-1.5" style="color: var(--text-main);">모든 기록을 초기화할까요?</h3>
+        <p class="text-xs leading-relaxed mb-5" style="color: var(--text-sub);">가계부, 할 일, 생리 주기, 포스트잇 기록이 모두 삭제되며 되돌릴 수 없어요. 필요하다면 먼저 백업 파일을 저장해 주세요.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-close-modal="confirmResetModal" class="py-2.5 rounded-2xl text-xs font-bold cursor-pointer" style="background-color: var(--bg-subtle); color: var(--text-main);">취소</button>
+          <button type="button" id="btnConfirmResetAll" class="py-2.5 rounded-2xl text-xs font-bold text-white cursor-pointer" style="background-color: var(--expense);">초기화하기</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'soso_diary_v1';
+      const THEME_ORDER = ['cream', 'pink', 'yellow', 'lavender', 'white'];
+      const THEME_NAMES = {
+        cream: '크림 세이지',
+        pink: '파스텔 핑크',
+        yellow: '연노랑',
+        lavender: '소프트 라벤더',
+        white: '클린 화이트'
+      };
+      const THEME_META_COLORS = {
+        cream: '#FDFBF7',
+        pink: '#FFF7F9',
+        yellow: '#FFFDF4',
+        lavender: '#F9F7FD',
+        white: '#F8FAFC'
+      };
+      const FONT_ORDER = ['pretendard', 'dodum', 'batang'];
+      const FONT_NAMES = {
+        pretendard: '프리텐다드',
+        dodum: '고운돋움',
+        batang: '고운바탕'
+      };
+
+      // Inline SVG Icons
+      const SVG_EYE_OPEN = '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const SVG_EYE_OFF = '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>';
+      const SVG_LEAF = '<svg class="w-2.5 h-2.5" style="color: var(--leaf);" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>';
+      const SVG_STAR = '<svg class="w-2.5 h-2.5" style="color: var(--star);" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+
+      // Real-world today helper
+      function getTodayStr() {
+        const now = new Date();
+        return toDateStr(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      function toDateStr(year, month0, day) {
+        return year + '-' + String(month0 + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+      }
+
+      function parseDateStr(str) {
+        const parts = String(str).split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function addDays(dateStr, days) {
+        const dt = parseDateStr(dateStr);
+        dt.setDate(dt.getDate() + days);
+        return toDateStr(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      }
+
+      // Safe in-memory fallback
+      let memoryFallback = null;
+
+      function getCleanDefaultState() {
+        return {
+          settings: {
+            theme: 'cream',
+            font: 'pretendard',
+            startDay: 1,
+            privacyHidePeriod: false,
+            enablePaymentMethod: false,
+            periodCycle: 28,
+            periodDuration: 5,
+            categories: [
+              { id: 'food', name: '식비' },
+              { id: 'cafe', name: '카페' },
+              { id: 'living', name: '생활' },
+              { id: 'transport', name: '교통' },
+              { id: 'leisure', name: '여가' },
+              { id: 'etc', name: '기타' }
+            ]
+          },
+          expenses: [],
+          fixedExpenses: [],
+          tasks: [],
+          periodStarts: [],
+          postits: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getCleanDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.settings || !Array.isArray(parsed.settings.categories)) {
+            return getCleanDefaultState();
+          }
+          if (!THEME_ORDER.includes(parsed.settings.theme)) parsed.settings.theme = 'cream';
+          if (!FONT_ORDER.includes(parsed.settings.font)) parsed.settings.font = 'pretendard';
+          if (!parsed.settings.startDay) parsed.settings.startDay = 1;
+          if (!Array.isArray(parsed.expenses)) parsed.expenses = [];
+          if (!Array.isArray(parsed.fixedExpenses)) parsed.fixedExpenses = [];
+          if (!Array.isArray(parsed.tasks)) parsed.tasks = [];
+          if (!Array.isArray(parsed.periodStarts)) parsed.periodStarts = [];
+          if (!Array.isArray(parsed.postits)) parsed.postits = [];
+          return parsed;
+        } catch (err) {
+          return memoryFallback || getCleanDefaultState();
+        }
+      }
+
+      function saveState() {
+        memoryFallback = state;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota / sandbox restrictions safely
+        }
+      }
+
+      // Runtime State
+      const TODAY_STR = getTodayStr();
+      const todayDateObj = parseDateStr(TODAY_STR);
+      let state = loadState();
+      let viewYear = todayDateObj.getFullYear();
+      let viewMonth = todayDateObj.getMonth();
+      let selectedDate = TODAY_STR;
+
+      let editingExpenseId = null;
+      let expSelectedCategoryId = 'food';
+      let expAmount = 0;
+      let expHistory = [];
+      let expPaymentMethod = '카드';
+      let taskIsImportant = false;
+      let isBreakdownOpen = false;
+      let toastTimer = null;
+
+      // ==================== HELPERS ====================
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function formatWon(num) {
+        return Number(num || 0).toLocaleString('ko-KR') + '원';
+      }
+
+      function formatCompactSpend(num) {
+        const n = Number(num || 0);
+        if (n >= 100000) return (n / 10000).toFixed(0) + '만';
+        if (n >= 10000) {
+          const man = Math.floor(n / 1000) / 10;
+          return (Number.isInteger(man) ? man.toFixed(0) : man.toFixed(1)) + '만';
+        }
+        return n.toLocaleString('ko-KR');
+      }
+
+      function formatKoreanDateShort(dateStr) {
+        const dt = parseDateStr(dateStr);
+        const days = ['일', '월', '화', '수', '목', '금', '토'];
+        return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + days[dt.getDay()] + ')';
+      }
+
+      function getCategoryById(id) {
+        return state.settings.categories.find(function (c) { return c.id === id; }) || state.settings.categories[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0');
+        el.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0');
+        }, 2100);
+      }
+
+      // ==================== THEME & FONT ====================
+      function applyTheme(themeName) {
+        const valid = THEME_ORDER.includes(themeName) ? themeName : 'cream';
+        document.body.setAttribute('data-theme', valid);
+        const meta = $('metaThemeColor');
+        if (meta) meta.setAttribute('content', THEME_META_COLORS[valid] || '#FDFBF7');
+        document.querySelectorAll('#themeOptionList [data-set-theme]').forEach(function (btn) {
+          btn.style.borderColor = (btn.getAttribute('data-set-theme') === valid) ? 'var(--accent)' : 'var(--border-hair)';
+        });
+      }
+
+      function setTheme(themeName) {
+        state.settings.theme = themeName;
+        saveState();
+        applyTheme(themeName);
+        showToast(THEME_NAMES[themeName] + ' 테마 적용');
+      }
+
+      function cycleTheme() {
+        const idx = THEME_ORDER.indexOf(state.settings.theme || 'cream');
+        setTheme(THEME_ORDER[(idx + 1) % THEME_ORDER.length]);
+      }
+
+      function applyFont(fontName) {
+        const valid = FONT_ORDER.includes(fontName) ? fontName : 'pretendard';
+        document.body.setAttribute('data-font', valid);
+        document.querySelectorAll('#fontOptionList [data-set-font]').forEach(function (btn) {
+          btn.style.borderColor = (btn.getAttribute('data-set-font') === valid) ? 'var(--accent)' : 'transparent';
+        });
+      }
+
+      function setFont(fontName) {
+        state.settings.font = fontName;
+        saveState();
+        applyFont(fontName);
+        showToast('글씨체: ' + FONT_NAMES[fontName]);
+      }
+
+      function cycleFont() {
+        const idx = FONT_ORDER.indexOf(state.settings.font || 'pretendard');
+        setFont(FONT_ORDER[(idx + 1) % FONT_ORDER.length]);
+      }
+
+      // ==================== CALCULATIONS ====================
+      function getExpensesForDate(dateStr) {
+        return state.expenses.filter(function (e) { return e.date === dateStr; });
+      }
+
+      function getBillingCycleRange(year, month0) {
+        const startDay = Math.min(28, Math.max(1, Number(state.settings.startDay) || 1));
+        if (startDay === 1) {
+          const lastDay = new Date(year, month0 + 1, 0).getDate();
+          return { start: toDateStr(year, month0, 1), end: toDateStr(year, month0, lastDay), label: '' };
+        }
+        const start = toDateStr(year, month0, startDay);
+        const nextDate = new Date(year, month0 + 1, startDay - 1);
+        const end = toDateStr(nextDate.getFullYear(), nextDate.getMonth(), nextDate.getDate());
+        return {
+          start: start,
+          end: end,
+          label: (month0 + 1) + '/' + startDay + '~' + (nextDate.getMonth() + 1) + '/' + nextDate.getDate()
+        };
+      }
+
+      function getPeriodMap() {
+        const recorded = new Set();
+        const predicted = new Set();
+        const duration = Math.max(1, Number(state.settings.periodDuration) || 5);
+        const cycle = Math.max(15, Number(state.settings.periodCycle) || 28);
+        const starts = (state.periodStarts || []).slice().sort();
+
+        starts.forEach(function (s) {
+          for (let i = 0; i < duration; i++) recorded.add(addDays(s, i));
+        });
+
+        if (starts.length > 0) {
+          const lastStart = starts[starts.length - 1];
+          for (let c = 1; c <= 3; c++) {
+            const nextStart = addDays(lastStart, cycle * c);
+            for (let i = 0; i < duration; i++) {
+              const d = addDays(nextStart, i);
+              if (!recorded.has(d)) predicted.add(d);
+            }
+          }
+        }
+        return { recorded: recorded, predicted: predicted };
+      }
+
+      // ==================== RENDERING ====================
+      function renderAll() {
+        renderHeaderAndSummary();
+        renderCalendar();
+        renderSelectedDateDetail();
+        renderPostitBadge();
+      }
+
+      function renderHeaderAndSummary() {
+        $('calendarMonthTitle').textContent = viewYear + '년 ' + (viewMonth + 1) + '월';
+        const hidePeriod = !!state.settings.privacyHidePeriod;
+        $('btnTogglePrivacy').innerHTML = hidePeriod ? SVG_EYE_OFF : SVG_EYE_OPEN;
+        $('periodLegend').classList.toggle('hidden', hidePeriod);
+
+        // Today's spending
+        const todaySpend = getExpensesForDate(TODAY_STR).reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+        $('todayTotalSpend').textContent = formatWon(todaySpend);
+
+        // Monthly cumulative spending
+        const range = getBillingCycleRange(viewYear, viewMonth);
+        const badge = $('monthlyPeriodBadge');
+        if (range.label) {
+          badge.textContent = range.label;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+
+        const catTotals = {};
+        state.settings.categories.forEach(function (c) { catTotals[c.id] = 0; });
+
+        let totalMonthly = 0;
+        state.expenses.forEach(function (e) {
+          if (e.date >= range.start && e.date <= range.end) {
+            const amt = Number(e.amount) || 0;
+            totalMonthly += amt;
+            const cid = (catTotals[e.categoryId] !== undefined) ? e.categoryId : 'etc';
+            catTotals[cid] = (catTotals[cid] || 0) + amt;
+          }
+        });
+
+        $('monthlyTotalSpend').textContent = formatWon(totalMonthly);
+
+        const listEl = $('categoryBreakdownList');
+        const entries = state.settings.categories
+          .map(function (c) { return { name: c.name, amount: catTotals[c.id] || 0 }; })
+          .filter(function (item) { return item.amount > 0; })
+          .sort(function (a, b) { return b.amount - a.amount; });
+
+        if (entries.length === 0) {
+          listEl.innerHTML = '<p class="text-xs text-center py-2" style="color: var(--text-muted);">이번 기간에 기록된 지출이 아직 없어요</p>';
+        } else {
+          listEl.innerHTML = entries.map(function (item) {
+            const pct = totalMonthly > 0 ? Math.round((item.amount / totalMonthly) * 100) : 0;
+            return (
+              '<div>' +
+                '<div class="flex items-center justify-between text-xs mb-1">' +
+                  '<span style="color: var(--text-main);">' + escapeHtml(item.name) + ' <span class="font-num text-[10px]" style="color: var(--text-muted);">' + pct + '%</span></span>' +
+                  '<span class="font-num font-bold" style="color: var(--text-main);">' + formatWon(item.amount) + '</span>' +
+                '</div>' +
+                '<div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);">' +
+                  '<div class="h-full rounded-full transition-all duration-300" style="width: ' + pct + '%; background-color: var(--bar-fill);"></div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      function renderCalendar() {
+        const grid = $('calendarGrid');
+        const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const hidePeriod = !!state.settings.privacyHidePeriod;
+        const periodMap = getPeriodMap();
+
+        let html = '';
+        for (let i = 0; i < firstDay; i++) {
+          html += '<div class="min-h-[54px]"></div>';
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateStr = toDateStr(viewYear, viewMonth, day);
+          const isToday = dateStr === TODAY_STR;
+          const isSelected = dateStr === selectedDate;
+          const dow = (firstDay + day - 1) % 7;
+
+          const dayTotal = getExpensesForDate(dateStr).reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+          const dayTasks = state.tasks.filter(function (t) { return t.date === dateStr; });
+          const hasImportant = dayTasks.some(function (t) { return t.important; });
+          const hasRegular = dayTasks.some(function (t) { return !t.important; });
+
+          let periodClass = '';
+          if (!hidePeriod) {
+            if (periodMap.recorded.has(dateStr)) periodClass = 'period-recorded';
+            else if (periodMap.predicted.has(dateStr)) periodClass = 'period-predicted';
+          }
+
+          let dayColor = 'var(--text-main)';
+          if (dow === 0) dayColor = 'var(--sun)';
+          else if (dow === 6) dayColor = 'var(--sat)';
+
+          const cellBg = isSelected ? 'var(--accent-soft)' : 'transparent';
+          const cellRing = isSelected ? '1.5px solid var(--accent)' : '1px solid transparent';
+
+          let bottomEl = '';
+          if (dayTotal > 0) {
+            bottomEl = '<span class="font-num text-[9.5px] font-bold leading-none truncate max-w-full" style="color: var(--expense);">' + formatCompactSpend(dayTotal) + '</span>';
+          } else if (dateStr <= TODAY_STR) {
+            bottomEl = SVG_LEAF;
+          }
+
+          html +=
+            '<button type="button" data-date="' + dateStr + '" class="min-h-[54px] py-1.5 px-1 rounded-2xl flex flex-col items-center justify-between transition active:scale-95 cursor-pointer ' + periodClass + '" style="background-color: ' + cellBg + '; border: ' + cellRing + ';">' +
+              '<div class="w-full flex items-center justify-center">' +
+                '<span class="font-num w-6 h-6 rounded-full text-[12px] font-bold flex items-center justify-center" style="' + (isToday ? 'background-color: var(--accent); color: #FFFFFF;' : 'color: ' + dayColor + ';') + '">' + day + '</span>' +
+              '</div>' +
+              '<div class="flex items-center justify-center gap-0.5 h-2.5">' +
+                (hasImportant ? SVG_STAR : '') +
+                (hasRegular ? '<span class="w-1 h-1 rounded-full inline-block" style="background-color: var(--accent);"></span>' : '') +
+              '</div>' +
+              '<div class="w-full flex items-center justify-center h-3">' + bottomEl + '</div>' +
+            '</button>';
+        }
+        grid.innerHTML = html;
+      }
+
+      function renderSelectedDateDetail() {
+        $('selectedDateLabel').textContent = formatKoreanDateShort(selectedDate);
+        const dayExps = getExpensesForDate(selectedDate);
+        const dayTotal = dayExps.reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+
+        let relLabel = selectedDate;
+        if (selectedDate === TODAY_STR) relLabel = '오늘';
+        else if (selectedDate === addDays(TODAY_STR, 1)) relLabel = '내일';
+        else if (selectedDate === addDays(TODAY_STR, -1)) relLabel = '어제';
+        $('selectedDateSub').textContent = relLabel + ' · 지출 ' + formatWon(dayTotal);
+
+        // 1-Tap Period Pill
+        const hidePeriod = !!state.settings.privacyHidePeriod;
+        $('btnTogglePeriod').classList.toggle('hidden', hidePeriod);
+        if (!hidePeriod) {
+          const isStart = (state.periodStarts || []).includes(selectedDate);
+          const periodMap = getPeriodMap();
+          if (isStart) {
+            $('periodActionLabel').textContent = '기록 해제';
+          } else if (periodMap.recorded.has(selectedDate)) {
+            $('periodActionLabel').textContent = '생리 중';
+          } else {
+            $('periodActionLabel').textContent = '생리 시작';
+          }
+        }
+
+        // Tasks
+        const dayTasks = state.tasks.filter(function (t) { return t.date === selectedDate; });
+        $('dayTaskCount').textContent = String(dayTasks.length);
+        const taskListEl = $('dayTaskList');
+
+        if (dayTasks.length === 0) {
+          taskListEl.innerHTML = '<p class="text-xs text-center py-4" style="color: var(--text-muted);">아직 할 일이 없어요. 가볍게 하나 적어볼까요?</p>';
+        } else {
+          taskListEl.innerHTML = dayTasks.map(function (t) {
+            let badgeHtml = '';
+            if (t.important) {
+              const timeText = t.reminderTime ? (' ' + escapeHtml(t.reminderTime)) : ' 중요';
+              badgeHtml = '<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background-color: var(--expense-soft); color: var(--expense);">' + SVG_STAR + timeText + '</span>';
+            }
+            return (
+              '<div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl" style="background-color: var(--bg-subtle);">' +
+                '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
+                  '<button type="button" data-task-toggle="' + t.id + '" class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition cursor-pointer" style="' + (t.completed ? 'background-color: var(--accent); color: #FFFFFF;' : 'background-color: var(--bg-card); border: 1.5px solid var(--border-soft);') + '">' +
+                    (t.completed ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>' : '') +
+                  '</button>' +
+                  '<div class="min-w-0 flex-1">' +
+                    '<p class="text-[13.5px] truncate transition ' + (t.completed ? 'line-through opacity-45' : '') + '" style="color: var(--text-main);">' + escapeHtml(t.title) + '</p>' +
+                    (badgeHtml ? '<div class="mt-1">' + badgeHtml + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-1 shrink-0">' +
+                  (!t.completed ? '<button type="button" data-task-carry="' + t.id + '" class="px-2 py-1 rounded-full text-[10px] font-bold bg-white active:scale-95 transition cursor-pointer" style="color: var(--text-sub); border: 1px solid var(--border-hair);">내일로 →</button>' : '') +
+                  '<button type="button" data-task-del="' + t.id + '" aria-label="삭제" class="w-6 h-6 rounded-full flex items-center justify-center hover:opacity-70 cursor-pointer" style="color: var(--text-muted);"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Expenses
+        $('dayExpenseTotal').textContent = formatWon(dayTotal);
+        const expListEl = $('dayExpenseList');
+        const showPayment = !!state.settings.enablePaymentMethod;
+
+        if (dayExps.length === 0) {
+          expListEl.innerHTML = '<p class="text-xs text-center py-4" style="color: var(--text-muted);">지출이 없는 깔끔한 하루예요</p>';
+        } else {
+          expListEl.innerHTML = dayExps.map(function (e) {
+            const cat = getCategoryById(e.categoryId);
+            return (
+              '<div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl" style="background-color: var(--bg-subtle);">' +
+                '<button type="button" data-exp-edit="' + e.id + '" class="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer">' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0" style="background-color: var(--accent-soft); color: var(--accent-text);">' + escapeHtml(cat.name) + '</span>' +
+                  '<span class="text-[13.5px] truncate" style="color: var(--text-main);">' + escapeHtml(e.memo || cat.name) + '</span>' +
+                  (showPayment && e.payment ? '<span class="text-[9.5px] font-medium px-1.5 py-0.5 rounded-full bg-white shrink-0" style="color: var(--text-sub); border: 1px solid var(--border-hair);">' + escapeHtml(e.payment) + '</span>' : '') +
+                '</button>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<span class="font-num text-[13.5px] font-bold" style="color: var(--text-main);">' + formatWon(e.amount) + '</span>' +
+                  '<button type="button" data-exp-del="' + e.id + '" aria-label="삭제" class="w-6 h-6 rounded-full flex items-center justify-center hover:opacity-70 cursor-pointer" style="color: var(--text-muted);"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      // ==================== MODALS ====================
+      function openModal(id) {
+        $(id).classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        $(id).classList.add('hidden');
+      }
+
+      // Expense Modal (Add & Edit)
+      function openExpenseModal(editId) {
+        editingExpenseId = editId || null;
+        if (editingExpenseId) {
+          const item = state.expenses.find(function (e) { return e.id === editingExpenseId; });
+          if (!item) return;
+          $('expenseModalTitle').textContent = '지출 수정하기';
+          $('expenseModalDateLabel').textContent = formatKoreanDateShort(item.date);
+          expSelectedCategoryId = item.categoryId || state.settings.categories[0].id;
+          expAmount = Number(item.amount) || 0;
+          expHistory = [];
+          expPaymentMethod = item.payment || '카드';
+          $('expenseMemoInput').value = item.memo || '';
+        } else {
+          $('expenseModalTitle').textContent = '지출 기록하기';
+          $('expenseModalDateLabel').textContent = formatKoreanDateShort(selectedDate);
+          expSelectedCategoryId = state.settings.categories[0].id;
+          expAmount = 0;
+          expHistory = [];
+          expPaymentMethod = '카드';
+          $('expenseMemoInput').value = '';
+        }
+        $('expensePaymentWrap').classList.toggle('hidden', !state.settings.enablePaymentMethod);
+        updatePaymentMethodUI();
+        disableDirectAmountInput();
+        renderExpenseCategories();
+        openModal('expenseModal');
+      }
+
+      function updatePaymentMethodUI() {
+        [{ id: 'payBtnCard', val: '카드' }, { id: 'payBtnCash', val: '현금·이체' }].forEach(function (item) {
+          const el = $(item.id);
+          if (item.val === expPaymentMethod) {
+            el.style.backgroundColor = 'var(--accent)';
+            el.style.color = '#FFFFFF';
+            el.style.border = '1px solid var(--accent)';
+          } else {
+            el.style.backgroundColor = 'var(--bg-card)';
+            el.style.color = 'var(--text-sub)';
+            el.style.border = '1px solid var(--border-hair)';
+          }
+        });
+      }
+
+      function renderExpenseCategories() {
+        $('expenseCategoryGrid').innerHTML = state.settings.categories.map(function (c) {
+          const active = c.id === expSelectedCategoryId;
+          return '<button type="button" data-exp-cat="' + c.id + '" class="py-2.5 px-2 rounded-2xl text-xs font-bold transition active:scale-95 cursor-pointer" style="' + (active ? 'background-color: var(--accent); color: #FFFFFF;' : 'background-color: var(--bg-card); border: 1px solid var(--border-hair); color: var(--text-main);') + '">' + escapeHtml(c.name) + '</button>';
+        }).join('');
+      }
+
+      function updateExpenseAmountUI() {
+        $('expenseAmountDisplay').textContent = formatWon(expAmount);
+      }
+
+      function enableDirectAmountInput() {
+        $('amountDisplayBox').classList.add('hidden');
+        const input = $('expenseAmountDirectInput');
+        input.classList.remove('hidden');
+        input.value = expAmount > 0 ? String(expAmount) : '';
+        input.focus();
+      }
+
+      function disableDirectAmountInput() {
+        $('expenseAmountDirectInput').classList.add('hidden');
+        $('amountDisplayBox').classList.remove('hidden');
+        updateExpenseAmountUI();
+      }
+
+      // Task Modal
+      function openTaskModal(isTomorrow) {
+        const targetDate = isTomorrow ? addDays(TODAY_STR, 1) : selectedDate;
+        $('taskModalTitle').textContent = isTomorrow ? '내일 할 일 추가' : '할 일 추가';
+        $('taskTitleInput').value = '';
+        $('taskDateInput').value = targetDate;
+        $('taskReminderTime').value = '';
+        taskIsImportant = false;
+        updateTaskImportantUI();
+        openModal('taskModal');
+        setTimeout(function () { $('taskTitleInput').focus(); }, 80);
+      }
+
+      function updateTaskImportantUI() {
+        const btn = $('btnToggleTaskImportant');
+        if (taskIsImportant) {
+          btn.textContent = '중요 ★';
+          btn.style.backgroundColor = 'var(--expense-soft)';
+          btn.style.color = 'var(--expense)';
+        } else {
+          btn.textContent = '꺼짐';
+          btn.style.backgroundColor = 'var(--bg-subtle)';
+          btn.style.color = 'var(--text-muted)';
+        }
+        $('taskTimeWrap').classList.toggle('hidden', !taskIsImportant);
+      }
+
+      // Post-it Modal
+      function renderPostitBadge() {
+        const count = (state.postits || []).filter(function (p) { return !p.done; }).length;
+        const badge = $('postitBadge');
+        if (count > 0) {
+          badge.textContent = String(count);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      function renderPostits() {
+        const list = $('postitList');
+        if (!state.postits || state.postits.length === 0) {
+          list.innerHTML = '<p class="text-xs text-center py-8 text-[#8E8466]">붙여둔 메모가 없어요</p>';
+          return;
+        }
+        list.innerHTML = state.postits.map(function (p) {
+          return (
+            '<div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-white border border-[#F2E9CC]">' +
+              '<button type="button" data-postit-toggle="' + p.id + '" class="flex items-center gap-2.5 flex-1 min-w-0 text-left cursor-pointer">' +
+                '<span class="w-4 h-4 rounded-full flex items-center justify-center shrink-0" style="' + (p.done ? 'background-color: var(--accent); color: #FFFFFF;' : 'border: 1.5px solid #D8CEAE;') + '">' +
+                  (p.done ? '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>' : '') +
+                '</span>' +
+                '<span class="text-sm truncate ' + (p.done ? 'line-through text-[#B2A88A]' : 'text-[#3D3726]') + '">' + escapeHtml(p.text) + '</span>' +
+              '</button>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                (!p.done ? '<button type="button" data-postit-today="' + p.id + '" class="px-2 py-1 rounded-full text-[10px] font-bold bg-[#FAF4DC] text-[#7A5810] active:scale-95 transition cursor-pointer">오늘로 옮기기</button>' : '') +
+                '<button type="button" data-postit-del="' + p.id + '" class="text-[#B2A88A] hover:text-[#3D3726] p-1 cursor-pointer">' +
+                  '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function addPostit() {
+        const input = $('postitInput');
+        const text = input.value.trim();
+        if (!text) return;
+        state.postits.unshift({ id: 'p_' + Date.now(), text: text, done: false });
+        input.value = '';
+        saveState();
+        renderPostits();
+        renderPostitBadge();
+      }
+
+      // Search Modal
+      function renderSearchResults() {
+        const q = $('searchInput').value.trim().toLowerCase();
+        const wrap = $('searchResults');
+        if (!q) {
+          wrap.innerHTML = '<p class="text-xs text-center py-10" style="color: var(--text-muted);">검색어를 입력하면 가계부와 할 일을 바로 찾아드려요</p>';
+          return;
+        }
+        const results = [];
+        state.expenses.forEach(function (e) {
+          const cat = getCategoryById(e.categoryId);
+          if ((e.memo || '').toLowerCase().includes(q) || cat.name.toLowerCase().includes(q)) {
+            results.push({ type: '가계부', date: e.date, title: e.memo || cat.name, sub: cat.name + ' · ' + formatWon(e.amount) });
+          }
+        });
+        state.tasks.forEach(function (t) {
+          if ((t.title || '').toLowerCase().includes(q)) {
+            results.push({ type: '할 일', date: t.date, title: t.title, sub: t.important ? '중요 일정' : '할 일' });
+          }
+        });
+        results.sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+        if (results.length === 0) {
+          wrap.innerHTML = '<p class="text-xs text-center py-10" style="color: var(--text-muted);">검색 결과가 없어요</p>';
+          return;
+        }
+        wrap.innerHTML = results.map(function (r) {
+          return (
+            '<button type="button" data-jump-date="' + r.date + '" class="w-full text-left p-3.5 rounded-2xl soft-card flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background-color: var(--bg-subtle); color: var(--text-sub);">' + r.type + '</span>' +
+                  '<span class="text-sm font-bold truncate" style="color: var(--text-main);">' + escapeHtml(r.title) + '</span>' +
+                '</div>' +
+                '<p class="text-[11px] mt-1" style="color: var(--text-sub);">' + escapeHtml(r.sub) + '</p>' +
+              '</div>' +
+              '<span class="font-num text-[11px] font-bold shrink-0 px-2.5 py-1 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-text);">' + r.date + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      // Settings Modal
+      function openSettingsModal() {
+        applyTheme(state.settings.theme);
+        applyFont(state.settings.font);
+        updatePaymentToggleUI();
+        $('settingStartDay').value = String(state.settings.startDay || 1);
+        $('settingPeriodCycle').value = String(state.settings.periodCycle || 28);
+        $('settingPeriodDuration').value = String(state.settings.periodDuration || 5);
+
+        $('fixedCatInput').innerHTML = state.settings.categories.map(function (c) {
+          return '<option value="' + c.id + '">' + escapeHtml(c.name) + '</option>';
+        }).join('');
+
+        $('settingCategoryInputs').innerHTML = state.settings.categories.map(function (c) {
+          return '<input type="text" data-cat-id="' + c.id + '" value="' + escapeHtml(c.name) + '" class="setting-cat-input px-3 py-2 rounded-xl text-xs font-bold" style="background-color: var(--bg-subtle); color: var(--text-main);" />';
+        }).join('');
+
+        renderFixedExpenseList();
+        openModal('settingsModal');
+      }
+
+      function updatePaymentToggleUI() {
+        const btn = $('btnTogglePaymentSetting');
+        if (state.settings.enablePaymentMethod) {
+          btn.textContent = '켜짐';
+          btn.style.backgroundColor = 'var(--accent)';
+          btn.style.color = '#FFFFFF';
+        } else {
+          btn.textContent = '꺼짐';
+          btn.style.backgroundColor = 'var(--bg-subtle)';
+          btn.style.color = 'var(--text-muted)';
+        }
+      }
+
+      function renderFixedExpenseList() {
+        const list = $('fixedExpenseList');
+        if (!state.fixedExpenses || state.fixedExpenses.length === 0) {
+          list.innerHTML = '<p class="text-[11px] py-1" style="color: var(--text-muted);">등록된 고정지출이 없어요</p>';
+          return;
+        }
+        list.innerHTML = state.fixedExpenses.map(function (f) {
+          const cat = getCategoryById(f.categoryId);
+          return (
+            '<div class="flex items-center justify-between px-3 py-2 rounded-xl text-xs" style="background-color: var(--bg-subtle);">' +
+              '<span class="truncate" style="color: var(--text-main);">매달 ' + f.day + '일 · [' + escapeHtml(cat.name) + '] ' + escapeHtml(f.title) + ' (' + formatWon(f.amount) + ')</span>' +
+              '<button type="button" data-fixed-del="' + f.id + '" class="ml-2 p-0.5 cursor-pointer" style="color: var(--text-muted);"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // Backup & Restore
+      function exportBackupJson() {
+        try {
+          const dataStr = JSON.stringify(state, null, 2);
+          const blob = new Blob([dataStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'soso-diary-backup-' + TODAY_STR + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('백업 파일 저장 완료');
+        } catch (err) {
+          showToast('백업 파일 저장에 실패했어요');
+        }
+      }
+
+      function importBackupJson(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !parsed.settings || !Array.isArray(parsed.expenses) || !Array.isArray(parsed.tasks)) {
+              showToast('올바른 소소달력 백업 파일이 아니에요');
+              return;
+            }
+            state = parsed;
+            saveState();
+            applyTheme(state.settings.theme);
+            applyFont(state.settings.font);
+            closeModal('settingsModal');
+            renderAll();
+            showToast('백업 데이터를 성공적으로 복원했어요');
+          } catch (err) {
+            showToast('백업 파일을 읽을 수 없어요');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // ==================== EVENT BINDING ====================
+      function bindEvents() {
+        // Top Bar Controls
+        $('btnCycleFont').addEventListener('click', cycleFont);
+        $('btnCycleTheme').addEventListener('click', cycleTheme);
+        $('btnTogglePrivacy').addEventListener('click', function () {
+          state.settings.privacyHidePeriod = !state.settings.privacyHidePeriod;
+          saveState();
+          renderAll();
+          showToast(state.settings.privacyHidePeriod ? '생리 주기 표시를 숨겼어요' : '생리 주기 표시를 켰어요');
+        });
+        $('btnOpenPostit').addEventListener('click', function () {
+          renderPostits();
+          openModal('postitModal');
+        });
+        $('btnOpenSearch').addEventListener('click', function () {
+          $('searchInput').value = '';
+          renderSearchResults();
+          openModal('searchModal');
+          setTimeout(function () { $('searchInput').focus(); }, 80);
+        });
+        $('btnOpenSettings').addEventListener('click', openSettingsModal);
+
+        // Summary Cards
+        $('btnTodaySummary').addEventListener('click', function () {
+          const dt = parseDateStr(TODAY_STR);
+          viewYear = dt.getFullYear();
+          viewMonth = dt.getMonth();
+          selectedDate = TODAY_STR;
+          renderAll();
+        });
+        $('btnMonthlySummary').addEventListener('click', function () {
+          isBreakdownOpen = !isBreakdownOpen;
+          $('categoryBreakdownPanel').classList.toggle('hidden', !isBreakdownOpen);
+          $('breakdownChevron').style.transform = isBreakdownOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        // Calendar Navigation
+        $('btnPrevMonth').addEventListener('click', function () {
+          viewMonth--;
+          if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+          renderAll();
+        });
+        $('btnNextMonth').addEventListener('click', function () {
+          viewMonth++;
+          if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+          renderAll();
+        });
+        $('btnJumpToday').addEventListener('click', function () {
+          const dt = parseDateStr(TODAY_STR);
+          viewYear = dt.getFullYear();
+          viewMonth = dt.getMonth();
+          selectedDate = TODAY_STR;
+          renderAll();
+        });
+
+        // Calendar Grid Delegation
+        $('calendarGrid').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-date]');
+          if (!btn) return;
+          selectedDate = btn.getAttribute('data-date');
+          renderCalendar();
+          renderSelectedDateDetail();
+        });
+
+        // Selected Date Actions
+        $('btnTogglePeriod').addEventListener('click', function () {
+          const idx = state.periodStarts.indexOf(selectedDate);
+          if (idx >= 0) {
+            state.periodStarts.splice(idx, 1);
+            showToast('생리 시작일 기록을 해제했어요');
+          } else {
+            state.periodStarts.push(selectedDate);
+            showToast('생리 시작일을 기록했어요');
+          }
+          saveState();
+          renderAll();
+        });
+        $('btnAddTaskInline').addEventListener('click', function () { openTaskModal(false); });
+        $('btnAddExpenseInline').addEventListener('click', function () { openExpenseModal(null); });
+
+        // Task List Delegation
+        $('dayTaskList').addEventListener('click', function (e) {
+          const toggleBtn = e.target.closest('[data-task-toggle]');
+          if (toggleBtn) {
+            const t = state.tasks.find(function (x) { return x.id === toggleBtn.getAttribute('data-task-toggle'); });
+            if (t) { t.completed = !t.completed; saveState(); renderAll(); }
+            return;
+          }
+          const carryBtn = e.target.closest('[data-task-carry]');
+          if (carryBtn) {
+            const t = state.tasks.find(function (x) { return x.id === carryBtn.getAttribute('data-task-carry'); });
+            if (t) { t.date = addDays(t.date, 1); saveState(); renderAll(); showToast('내일로 이동 완료'); }
+            return;
+          }
+          const delBtn = e.target.closest('[data-task-del]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-task-del');
+            state.tasks = state.tasks.filter(function (x) { return x.id !== id; });
+            saveState(); renderAll(); showToast('할 일을 삭제했어요');
+          }
+        });
+
+        // Expense List Delegation (Edit & Delete)
+        $('dayExpenseList').addEventListener('click', function (e) {
+          const delBtn = e.target.closest('[data-exp-del]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-exp-del');
+            state.expenses = state.expenses.filter(function (x) { return x.id !== id; });
+            saveState(); renderAll(); showToast('지출 내역을 삭제했어요');
+            return;
+          }
+          const editBtn = e.target.closest('[data-exp-edit]');
+          if (editBtn) {
+            openExpenseModal(editBtn.getAttribute('data-exp-edit'));
+          }
+        });
+
+        // Bottom Dock
+        $('btnDockExpense').addEventListener('click', function () { openExpenseModal(null); });
+        $('btnDockTask').addEventListener('click', function () { openTaskModal(false); });
+        $('btnDockTomorrow').addEventListener('click', function () { openTaskModal(true); });
+
+        // Close Modal Buttons & Backdrop Click
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeModal(btn.getAttribute('data-close-modal'));
+          });
+        });
+        document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+          overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closeModal(overlay.id);
+          });
+        });
+
+        // Expense Modal Events
+        $('expenseCategoryGrid').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-exp-cat]');
+          if (!btn) return;
+          expSelectedCategoryId = btn.getAttribute('data-exp-cat');
+          renderExpenseCategories();
+        });
+        $('expenseQuickTags').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-quick-tag]');
+          if (!btn) return;
+          const tag = btn.getAttribute('data-quick-tag');
+          const input = $('expenseMemoInput');
+          input.value = input.value.trim() ? (input.value.trim() + ' #' + tag) : ('#' + tag);
+        });
+        $('amountDisplayBox').addEventListener('click', enableDirectAmountInput);
+        $('expenseAmountDirectInput').addEventListener('blur', disableDirectAmountInput);
+        $('expenseAmountDirectInput').addEventListener('input', function (e) {
+          expAmount = Math.max(0, parseInt(e.target.value, 10) || 0);
+        });
+        $('amountUnitButtons').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-add-amt]');
+          if (!btn) return;
+          expHistory.push(expAmount);
+          expAmount += Number(btn.getAttribute('data-add-amt'));
+          updateExpenseAmountUI();
+        });
+        $('btnUndoAmount').addEventListener('click', function () {
+          if (expHistory.length > 0) {
+            expAmount = expHistory.pop();
+            updateExpenseAmountUI();
+          }
+        });
+        $('btnResetAmount').addEventListener('click', function () {
+          expHistory.push(expAmount);
+          expAmount = 0;
+          updateExpenseAmountUI();
+        });
+        $('expensePaymentWrap').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-pay-method]');
+          if (!btn) return;
+          expPaymentMethod = btn.getAttribute('data-pay-method');
+          updatePaymentMethodUI();
+        });
+        $('btnSaveExpense').addEventListener('click', function () {
+          if (expAmount <= 0) {
+            showToast('금액을 입력해 주세요');
+            return;
+          }
+          const memo = $('expenseMemoInput').value.trim();
+          const payment = state.settings.enablePaymentMethod ? expPaymentMethod : '';
+          if (editingExpenseId) {
+            const item = state.expenses.find(function (e) { return e.id === editingExpenseId; });
+            if (item) {
+              item.categoryId = expSelectedCategoryId;
+              item.amount = expAmount;
+              item.memo = memo;
+              item.payment = payment;
+            }
+            showToast('지출 수정 완료');
+          } else {
+            state.expenses.push({
+              id: 'e_' + Date.now(),
+              date: selectedDate,
+              categoryId: expSelectedCategoryId,
+              memo: memo,
+              amount: expAmount,
+              payment: payment
+            });
+            showToast('저장 완료');
+          }
+          saveState();
+          closeModal('expenseModal');
+          renderAll();
+        });
+
+        // Task Modal Events
+        $('btnToggleTaskImportant').addEventListener('click', function () {
+          taskIsImportant = !taskIsImportant;
+          updateTaskImportantUI();
+        });
+        $('btnSaveTask').addEventListener('click', function () {
+          const title = $('taskTitleInput').value.trim();
+          const date = $('taskDateInput').value || selectedDate;
+          if (!title) {
+            showToast('할 일 내용을 입력해 주세요');
+            return;
+          }
+          state.tasks.push({
+            id: 't_' + Date.now(),
+            date: date,
+            title: title,
+            completed: false,
+            important: taskIsImportant,
+            reminderTime: taskIsImportant ? ($('taskReminderTime').value || '') : ''
+          });
+          saveState();
+          closeModal('taskModal');
+          renderAll();
+          showToast('저장 완료');
+        });
+
+        // Post-it Modal Events
+        $('btnAddPostit').addEventListener('click', addPostit);
+        $('postitInput').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') addPostit();
+        });
+        $('postitList').addEventListener('click', function (e) {
+          const toggleBtn = e.target.closest('[data-postit-toggle]');
+          if (toggleBtn) {
+            const p = state.postits.find(function (x) { return x.id === toggleBtn.getAttribute('data-postit-toggle'); });
+            if (p) { p.done = !p.done; saveState(); renderPostits(); renderPostitBadge(); }
+            return;
+          }
+          const todayBtn = e.target.closest('[data-postit-today]');
+          if (todayBtn) {
+            const id = todayBtn.getAttribute('data-postit-today');
+            const p = state.postits.find(function (x) { return x.id === id; });
+            if (p) {
+              state.tasks.push({
+                id: 't_' + Date.now(),
+                date: TODAY_STR,
+                title: p.text,
+                completed: false,
+                important: false,
+                reminderTime: ''
+              });
+              state.postits = state.postits.filter(function (x) { return x.id !== id; });
+              saveState();
+              renderPostits();
+              renderAll();
+              showToast('오늘 할 일로 옮겼어요');
+            }
+            return;
+          }
+          const delBtn = e.target.closest('[data-postit-del]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-postit-del');
+            state.postits = state.postits.filter(function (x) { return x.id !== id; });
+            saveState(); renderPostits(); renderPostitBadge();
+          }
+        });
+        $('btnClearPostits').addEventListener('click', function () {
+          state.postits = state.postits.filter(function (p) { return !p.done; });
+          saveState(); renderPostits(); renderPostitBadge();
+          showToast('완료된 메모를 비웠어요');
+        });
+
+        // Search Modal Events
+        $('searchInput').addEventListener('input', renderSearchResults);
+        $('searchResults').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-jump-date]');
+          if (!btn) return;
+          const dateStr = btn.getAttribute('data-jump-date');
+          const dt = parseDateStr(dateStr);
+          viewYear = dt.getFullYear();
+          viewMonth = dt.getMonth();
+          selectedDate = dateStr;
+          closeModal('searchModal');
+          renderAll();
+          showToast(dateStr + ' 날짜로 이동했어요');
+        });
+
+        // Settings Modal Events
+        $('fontOptionList').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-set-font]');
+          if (btn) setFont(btn.getAttribute('data-set-font'));
+        });
+        $('themeOptionList').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-set-theme]');
+          if (btn) setTheme(btn.getAttribute('data-set-theme'));
+        });
+        $('btnTogglePaymentSetting').addEventListener('click', function () {
+          state.settings.enablePaymentMethod = !state.settings.enablePaymentMethod;
+          saveState();
+          updatePaymentToggleUI();
+          renderSelectedDateDetail();
+        });
+        $('btnAddFixedExpense').addEventListener('click', function () {
+          const day = parseInt($('fixedDayInput').value, 10);
+          const categoryId = $('fixedCatInput').value;
+          const amount = parseInt($('fixedAmountInput').value, 10);
+          const title = $('fixedTitleInput').value.trim();
+          if (!day || day < 1 || day > 31 || !amount || !title) {
+            showToast('날짜(1~31), 금액, 항목을 모두 입력해 주세요');
+            return;
+          }
+          state.fixedExpenses.push({ id: 'f_' + Date.now(), day: day, categoryId: categoryId, title: title, amount: amount });
+          $('fixedDayInput').value = '';
+          $('fixedAmountInput').value = '';
+          $('fixedTitleInput').value = '';
+          saveState();
+          renderFixedExpenseList();
+          showToast('고정지출을 추가했어요');
+        });
+        $('fixedExpenseList').addEventListener('click', function (e) {
+          const delBtn = e.target.closest('[data-fixed-del]');
+          if (!delBtn) return;
+          const id = delBtn.getAttribute('data-fixed-del');
+          state.fixedExpenses = state.fixedExpenses.filter(function (f) { return f.id !== id; });
+          saveState();
+          renderFixedExpenseList();
+        });
+        $('btnApplyFixedThisMonth').addEventListener('click', function () {
+          if (!state.fixedExpenses || state.fixedExpenses.length === 0) {
+            showToast('등록된 고정지출이 없어요');
+            return;
+          }
+          const lastDay = new Date(viewYear, viewMonth + 1, 0).getDate();
+          let addedCount = 0;
+          state.fixedExpenses.forEach(function (f) {
+            const safeDay = Math.min(lastDay, Math.max(1, Number(f.day) || 1));
+            const dateStr = toDateStr(viewYear, viewMonth, safeDay);
+            const alreadyExists = state.expenses.some(function (e) {
+              return e.date === dateStr && e.memo === f.title && Number(e.amount) === Number(f.amount);
+            });
+            if (!alreadyExists) {
+              state.expenses.push({
+                id: 'e_fix_' + Date.now() + '_' + addedCount,
+                date: dateStr,
+                categoryId: f.categoryId || 'etc',
+                memo: f.title,
+                amount: Number(f.amount) || 0,
+                payment: ''
+              });
+              addedCount++;
+            }
+          });
+          saveState();
+          renderAll();
+          showToast(addedCount > 0 ? (addedCount + '건의 고정지출을 이번 달에 반영했어요') : '이번 달 고정지출이 이미 반영되어 있어요');
+        });
+
+        // Backup & Restore Events
+        $('btnExportBackup').addEventListener('click', exportBackupJson);
+        $('btnImportBackup').addEventListener('click', function () {
+          $('backupFileInput').value = '';
+          $('backupFileInput').click();
+        });
+        $('backupFileInput').addEventListener('change', function (e) {
+          if (e.target.files && e.target.files[0]) {
+            importBackupJson(e.target.files[0]);
+          }
+        });
+        $('btnOpenResetConfirm').addEventListener('click', function () {
+          openModal('confirmResetModal');
+        });
+        $('btnConfirmResetAll').addEventListener('click', function () {
+          state = getCleanDefaultState();
+          saveState();
+          applyTheme(state.settings.theme);
+          applyFont(state.settings.font);
+          const dt = parseDateStr(TODAY_STR);
+          viewYear = dt.getFullYear();
+          viewMonth = dt.getMonth();
+          selectedDate = TODAY_STR;
+          closeModal('confirmResetModal');
+          closeModal('settingsModal');
+          renderAll();
+          showToast('모든 데이터를 초기화했어요');
+        });
+
+        $('btnSaveSettings').addEventListener('click', function () {
+          state.settings.startDay = Math.min(28, Math.max(1, parseInt($('settingStartDay').value, 10) || 1));
+          state.settings.periodCycle = Math.min(60, Math.max(15, parseInt($('settingPeriodCycle').value, 10) || 28));
+          state.settings.periodDuration = Math.min(15, Math.max(1, parseInt($('settingPeriodDuration').value, 10) || 5));
+
+          document.querySelectorAll('.setting-cat-input').forEach(function (input) {
+            const cid = input.getAttribute('data-cat-id');
+            const val = input.value.trim();
+            const cat = state.settings.categories.find(function (c) { return c.id === cid; });
+            if (cat && val) cat.name = val;
+          });
+
+          saveState();
+          closeModal('settingsModal');
+          renderAll();
+          showToast('설정을 저장했어요');
+        });
+      }
+
+      // ==================== INIT ====================
+      document.addEventListener('DOMContentLoaded', function () {
+        applyTheme(state.settings.theme);
+        applyFont(state.settings.font);
+        bindEvents();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
+```
